@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>The Wedding of Razwil &amp; Adinda</title>
+    <meta name="description" content="Undangan Pernikahan Muhammad Razwil Hakim &amp; Adinda Victorianisa" />
+    <meta name="theme-color" content="#2C3639" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="locked">
+
+    <div id="backdrop" aria-hidden="true"></div>
+
+    <!-- =====================================================
+       COVER PEMBUKA
+  ====================================================== -->
+    <div id="cover" role="dialog" aria-label="Sampul undangan pernikahan">
+        <div class="relative w-full">
+            <p class="eyebrow eyebrow-light">The Wedding of</p>
+
+            <h1 class="names mt-7" style="font-size: clamp(2.05rem, 9.2vw, 2.85rem);">
+                <span class="block">Muhammad Razwil Hakim</span>
+                <span class="block my-1 text-champagne-light" style="font-size:.75em;">&amp;</span>
+                <span class="block">Adinda Victorianisa</span>
+            </h1>
+
+            <div class="orn orn-light"></div>
+
+            <p class="text-[.78rem] text-white/70">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p id="guest-name" class="font-serif text-[1.7rem] font-medium mt-2 break-words" style="letter-spacing:0">
+                Tamu Undangan</p>
+            <p class="text-[.7rem] text-white/55 mt-3 leading-relaxed">Dengan segala kerendahan hati, kami mengundang
+                Anda<br />untuk hadir di hari bahagia kami</p>
+
+            <button id="btn-open" type="button" class="btn btn-gold mt-9">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                </svg>
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Kontrol musik -->
+    <button id="btn-music" type="button" aria-label="Putar atau jeda musik">
+        <span class="ring"></span>
+        <svg class="i-play" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z" />
+        </svg>
+        <svg class="i-pause" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+    </button>
+    <audio id="bgm" loop preload="none"></audio>
+    <div id="yt-bgm" aria-hidden="true"></div>
+
+    <div id="toast" role="status" aria-live="polite">Berhasil disalin!</div>
+
+    <!-- =====================================================
+       BINGKAI UNDANGAN
+  ====================================================== -->
+    <div id="frame">
+        <main>
+
+            <!-- ================= HOME ================= -->
+            <section id="home" data-nav="home"
+                class="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-8 py-24 text-center text-alabaster"
+                style="background: linear-gradient(180deg, rgba(44,54,57,.55) 0%, rgba(44,54,57,.78) 100%), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=75') center/cover #2C3639;">
+                <div class="absolute inset-4 border border-champagne-light/30 pointer-events-none"></div>
+                <div class="relative">
+                    <p class="reveal eyebrow eyebrow-light">The Wedding of</p>
+                    <h2 class="reveal names mt-6" style="--d:.15s; font-size: clamp(3.4rem, 17vw, 5rem);">
+                        Razwil
+                        <span class="block text-champagne-light" style="font-size:.5em; line-height:1.2;">&amp;</span>
+                        Adinda
+                    </h2>
+                    <div class="reveal orn orn-light" style="--d:.3s"></div>
+                    <p class="reveal font-serif italic text-[1.5rem]" style="--d:.4s; letter-spacing:0;">Jumat, 2
+                        Agustus 2030</p>
+                    <p class="reveal eyebrow eyebrow-light mt-3" style="--d:.5s">Masjid Baitul Ula</p>
+                    <div class="reveal nudge mt-14 text-champagne-light" style="--d:.7s">
+                        <svg class="mx-auto" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= MEMPELAI ================= -->
+            <section id="mempelai" data-nav="mempelai" class="relative bg-alabaster px-7 py-24 text-center">
+                <p class="reveal eyebrow">Bismillahirrahmanirrahim</p>
+                <h2 class="reveal title mt-4" style="--d:.1s">Dua Hati,<br /><em>Satu Tujuan</em></h2>
+                <div class="reveal orn" style="--d:.2s"></div>
+                <!-- EDIT: ayat / kutipan -->
+                <p class="reveal lead mx-auto max-w-sm" style="--d:.3s">
+                    “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari
+                    jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu
+                    rasa kasih dan sayang.”
+                    <span class="mt-2 block font-medium text-champagne" style="letter-spacing:.12em">QS. AR-RUM:
+                        21</span>
+                </p>
+
+                <!-- Mempelai Pria -->
+                <div class="reveal mt-16" style="--d:.1s">
+                    <div class="arch-outer mx-auto w-[220px]">
+                        <div class="arch-inner h-[290px]">
+                            <span
+                                class="absolute inset-0 flex items-center justify-center font-serif text-[6.5rem] italic text-champagne/60">R</span>
+                            <img src="image/foto-pria.jpg.png" alt="Muhammad Razwil Hakim"
+                                class="absolute inset-0 h-full w-full object-cover object-center"
+                                onerror="this.remove()" />
+                        </div>
+                    </div>
+                    <h3 class="names mt-8 text-[2.1rem]">Muhammad Razwil Hakim</h3>
+                    <p class="eyebrow mt-3">Mempelai Pria</p>
+                    <p class="lead mt-4">
+                        Putra dari<br />
+                        <span class="font-medium text-ink">Bapak Mustajab</span><br />
+                        &amp; <span class="font-medium text-ink">Ibu Nur Azizah</span>
+                    </p>
+                </div>
+
+                <div class="reveal fade my-12 font-serif text-[3rem] italic text-champagne" style="letter-spacing:0">
+                    &amp;</div>
+
+                <!-- Mempelai Wanita -->
+                <div class="reveal">
+                    <div class="arch-outer mx-auto w-[220px]">
+                        <div class="arch-inner h-[290px]">
+                            <span
+                                class="absolute inset-0 flex items-center justify-center font-serif text-[6.5rem] italic text-champagne/60">R</span>
+                            <img src="image/foto-wanita.jpeg" alt="Adinda Victorianisa"
+                                class="absolute inset-0 h-full w-full object-cover object-center"
+                                onerror="this.remove()" />
+                        </div>
+                    </div>
+                    <h3 class="names mt-8 text-[2.1rem]">Adinda Victorianisa</h3>
+                    <p class="eyebrow mt-3">Mempelai Wanita</p>
+                    <p class="lead mt-4">
+                        Putri dari<br />
+                        <span class="font-medium text-ink">Bapak Dony Sulaiman</span><br />
+                        &amp; <span class="font-medium text-ink">Ibu Widya Shinta Wulan</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= COUNTDOWN ================= -->
+            <section id="countdown" data-nav="acara"
+                class="relative overflow-hidden px-6 pb-20 pt-0 text-center text-alabaster"
+                style="background: linear-gradient(rgba(44,54,57,.86), rgba(44,54,57,.92)), url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1200&q=60') center/cover #2C3639;">
+                <svg class="block h-9 w-full" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,0 H480 V18 C400,38 320,38 240,22 S80,2 0,22 Z" fill="#FAF8F5" />
+                </svg>
+                <div class="pt-14">
+                    <p class="reveal eyebrow eyebrow-light">Menuju Hari Bahagia</p>
+                    <h2 class="reveal title mt-3" style="--d:.1s">Save <em>the Date</em></h2>
+
+                    <div id="countdown-box" class="mx-auto mt-10 grid max-w-sm grid-cols-4 gap-2.5">
+                        <div class="glass-dark reveal zoom rounded-2xl px-1 py-5" style="--d:.1s">
+                            <div id="cd-days" class="font-serif text-[2rem] font-medium leading-none"
+                                style="letter-spacing:0">00</div>
+                            <div class="mt-2 text-[.58rem] uppercase tracking-[.22em] text-champagne-light">Hari</div>
+                        </div>
+                        <div class="glass-dark reveal zoom rounded-2xl px-1 py-5" style="--d:.2s">
+                            <div id="cd-hours" class="font-serif text-[2rem] font-medium leading-none"
+                                style="letter-spacing:0">00</div>
+                            <div class="mt-2 text-[.58rem] uppercase tracking-[.22em] text-champagne-light">Jam</div>
+                        </div>
+                        <div class="glass-dark reveal zoom rounded-2xl px-1 py-5" style="--d:.3s">
+                            <div id="cd-minutes" class="font-serif text-[2rem] font-medium leading-none"
+                                style="letter-spacing:0">00</div>
+                            <div class="mt-2 text-[.58rem] uppercase tracking-[.22em] text-champagne-light">Menit</div>
+                        </div>
+                        <div class="glass-dark reveal zoom rounded-2xl px-1 py-5" style="--d:.4s">
+                            <div id="cd-seconds" class="font-serif text-[2rem] font-medium leading-none"
+                                style="letter-spacing:0">00</div>
+                            <div class="mt-2 text-[.58rem] uppercase tracking-[.22em] text-champagne-light">Detik</div>
+                        </div>
+                    </div>
+                    <p id="cd-finished" class="mt-10 hidden font-serif text-[1.8rem] italic text-champagne-light"
+                        style="letter-spacing:0">Hari bahagia telah tiba</p>
+
+                    <a id="btn-calendar" href="#" target="_blank" rel="noopener" class="reveal btn btn-outline mt-10"
+                        style="--d:.5s">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"
+                            viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path stroke-linecap="round" d="M16 3v4M8 3v4M3 11h18" />
+                        </svg>
+                        Simpan ke Kalender
+                    </a>
+                </div>
+            </section>
+
+            <!-- ================= ACARA ================= -->
+            <section id="acara" data-nav="acara" class="relative overflow-hidden bg-alabaster px-6 py-24 text-center">
+                <div
+                    class="pointer-events-none absolute -left-16 top-40 h-56 w-56 rounded-full bg-champagne-light/50 blur-3xl">
+                </div>
+                <div
+                    class="pointer-events-none absolute -right-20 top-[26rem] h-64 w-64 rounded-full bg-champagne/20 blur-3xl">
+                </div>
+
+                <div class="relative">
+                    <p class="reveal eyebrow">Rangkaian Acara</p>
+                    <h2 class="reveal title mt-4" style="--d:.1s">Detail <em>Acara</em></h2>
+                    <div class="reveal orn" style="--d:.2s"></div>
+
+                    <div class="mt-10 space-y-5">
+                        <!-- Akad -->
+                        <article
+                            class="glass reveal rounded-3xl px-6 py-9 shadow-[0_20px_40px_-24px_rgba(140,122,91,.7)]">
+                            <svg class="mx-auto text-champagne" width="30" height="30" fill="none" stroke="currentColor"
+                                stroke-width="1.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z" />
+                            </svg>
+                            <h3 class="names mt-3 text-[2rem]">Akad Nikah</h3>
+                            <div class="orn" style="margin:1rem auto; width:110px"></div>
+                            <p class="text-[.85rem] font-medium">Jumat, 2 Agustus 2030</p>
+                            <p class="mt-1 text-[.82rem] text-ink/65">Pukul 08.00 WIB</p>
+                            <p class="mt-4 text-[.82rem] leading-relaxed text-ink/65">Masjid Baitul Ula<br />Jl. Masjid
+                                Baitul Ula</p>
+                        </article>
+
+                        <!-- Resepsi -->
+                        <article
+                            class="glass reveal rounded-3xl px-6 py-9 shadow-[0_20px_40px_-24px_rgba(140,122,91,.7)]"
+                            style="--d:.12s">
+                            <svg class="mx-auto text-champagne" width="30" height="30" fill="none" stroke="currentColor"
+                                stroke-width="1.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.7 7.1 18.4l1-5.6L4 8.9l5.6-.7L12 3z" />
+                            </svg>
+                            <h3 class="names mt-3 text-[2rem]">Resepsi</h3>
+                            <div class="orn" style="margin:1rem auto; width:110px"></div>
+                            <p class="text-[.85rem] font-medium">Jumat, 2 Agustus 2030</p>
+                            <p class="mt-1 text-[.82rem] text-ink/65">Setelah Akad – Selesai</p>
+                            <p class="mt-4 text-[.82rem] leading-relaxed text-ink/65">Masjid Baitul Ula<br />Jl. Masjid
+                                Baitul Ula</p>
+                        </article>
+                    </div>
+
+                    <!-- Peta -->
+                    <div
+                        class="reveal mt-12 rounded-2xl border border-champagne/30 bg-white p-2 shadow-[0_20px_40px_-24px_rgba(31,36,33,.5)]">
+                        <div class="h-[280px] overflow-hidden rounded-2xl">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d624.5476686322279!2d106.76644181947108!3d-6.312168054791161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ee2c982b3471%3A0xbc05c0960c1b6331!2sMasjid%20Jami'%20Baitul%20Ula!5e0!3m2!1sid!2sid!4v1797264548955!5m2!1sid!2sid"
+                                width="600" height="450" style="border:0;width:100%;height:100%;display:block;"
+                                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                                title="Peta lokasi Masjid Baitul Ula"></iframe>
+                        </div>
+                    </div>
+
+                    <a id="btn-maps"
+                        href="https://www.google.com/maps/dir/?api=1&destination=-6.312168,106.766442&travelmode=driving"
+                        target="_blank" rel="noopener" class="reveal btn btn-gold mt-8">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17.7 15.7L12 21.4l-5.7-5.7a8 8 0 1111.4 0z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        Petunjuk Arah (Google Maps)
+                    </a>
+
+                    <p class="reveal lead mx-auto mt-9 max-w-xs" style="--d:.1s">Merupakan kehormatan dan kebahagiaan
+                        bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                </div>
+            </section>
+
+            <!-- ================= GALERI ================= -->
+            <section id="galeri" data-nav="galeri" class="bg-champagne-soft px-6 py-24 text-center">
+                <p class="reveal eyebrow">Our Moments</p>
+                <h2 class="reveal title mt-4" style="--d:.1s">Galeri <em>Kami</em></h2>
+                <div class="reveal orn" style="--d:.2s"></div>
+
+                <!-- EDIT: ganti data-full & src dengan foto pre-wedding Anda -->
+                <div id="gallery-grid" class="mt-10 grid grid-cols-2 gap-2.5 auto-rows-[150px]">
+                    <button type="button" class="g-item reveal zoom row-span-2" data-full="image/galeri-1.jpeg"
+                        aria-label="Perbesar foto 1">
+                        <img src="image/galeri-1.jpeg" alt="Foto pre-wedding 1" loading="lazy"
+                            onerror="this.remove()" />
+                    </button>
+                    <button type="button" class="g-item reveal zoom" style="--d:.1s" data-full="image/galeri-2.jpeg"
+                        aria-label="Perbesar foto 2">
+                        <img src="image/galeri-2.jpeg" alt="Foto pre-wedding 2" loading="lazy"
+                            onerror="this.remove()" />
+                    </button>
+                    <button type="button" class="g-item reveal zoom" style="--d:.1s" data-full="image/galeri-3.jpeg"
+                        aria-label="Perbesar foto 3">
+                        <img src="image/galeri-3.jpeg" alt="Foto pre-wedding 3" loading="lazy"
+                            onerror="this.remove()" />
+                    </button>
+                    <button type="button" class="g-item reveal zoom" style="--d:.1s" data-full="image/galeri-4.jpeg"
+                        aria-label="Perbesar foto 4">
+                        <img src="image/galeri-4.jpeg" alt="Foto pre-wedding 4" loading="lazy"
+                            onerror="this.remove()" />
+                    </button>
+                    <button type="button" class="g-item reveal zoom row-span-2" style="--d:.1s"
+                        data-full="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=80"
+                        aria-label="Perbesar foto 5">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=75"
+                            alt="Foto pre-wedding 5" loading="lazy" onerror="this.remove()" />
+                    </button>
+                    <button type="button" class="g-item reveal zoom" style="--d:.15s"
+                        data-full="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=80"
+                        aria-label="Perbesar foto 6">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=75"
+                            alt="Foto pre-wedding 6" loading="lazy" onerror="this.remove()" />
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= AMPLOP DIGITAL ================= -->
+            <section id="amplop" data-nav="rsvp" class="bg-alabaster px-6 py-24 text-center">
+                <p class="reveal eyebrow">Wedding Gift</p>
+                <h2 class="reveal title mt-4" style="--d:.1s">Amplop <em>Digital</em></h2>
+                <div class="reveal orn" style="--d:.2s"></div>
+                <p class="reveal lead mx-auto max-w-xs" style="--d:.25s">Doa restu Anda adalah hadiah terindah bagi
+                    kami. Namun jika berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
+
+                <div class="mt-10 space-y-5">
+                    <!-- EDIT: kartu 1 -->
+                    <article class="credit-card card-forest reveal">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-[.62rem] uppercase tracking-[.3em] opacity-70">Transfer Bank</p>
+                                <p class="mt-1 font-serif text-[1.7rem] font-medium" style="letter-spacing:0">BCA</p>
+                            </div>
+                            <svg width="38" height="30" viewBox="0 0 38 30" fill="none" aria-hidden="true">
+                                <rect x="1" y="1" width="36" height="28" rx="5" stroke="currentColor" opacity=".7" />
+                                <path d="M1 10h36M1 20h36M13 1v28M25 1v28" stroke="currentColor" opacity=".45" />
+                            </svg>
+                        </div>
+                        <p class="mt-6 font-mono text-[1.15rem] tracking-[.18em]">1234 5678 90</p>
+                        <div class="mt-5 flex items-end justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[.58rem] uppercase tracking-[.25em] opacity-60">Atas Nama</p>
+                                <p class="mt-1 truncate text-[.85rem] font-medium">Muhammad Razwil Hakim</p>
+                            </div>
+                            <button type="button" class="copy-btn shrink-0" data-number="1234567890">Salin
+                                Nomor</button>
+                        </div>
+                    </article>
+
+                    <!-- EDIT: kartu 2 -->
+                    <article class="credit-card card-gold reveal" style="--d:.12s">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-[.62rem] uppercase tracking-[.3em] opacity-80">E-Wallet</p>
+                                <p class="mt-1 font-serif text-[1.7rem] font-medium" style="letter-spacing:0">DANA</p>
+                            </div>
+                            <svg width="38" height="30" viewBox="0 0 38 30" fill="none" aria-hidden="true">
+                                <rect x="1" y="1" width="36" height="28" rx="5" stroke="currentColor" opacity=".8" />
+                                <path d="M1 10h36M1 20h36M13 1v28M25 1v28" stroke="currentColor" opacity=".5" />
+                            </svg>
+                        </div>
+                        <p class="mt-6 font-mono text-[1.15rem] tracking-[.18em]">0812 3456 7890</p>
+                        <div class="mt-5 flex items-end justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[.58rem] uppercase tracking-[.25em] opacity-70">Atas Nama</p>
+                                <p class="mt-1 truncate text-[.85rem] font-medium">Adinda Victorianisa</p>
+                            </div>
+                            <button type="button" class="copy-btn shrink-0" data-number="081234567890">Salin
+                                Nomor</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ================= RSVP & UCAPAN ================= -->
+            <section id="rsvp" data-nav="rsvp" class="bg-champagne-soft px-6 py-24 text-center">
+                <p class="reveal eyebrow">RSVP &amp; Ucapan</p>
+                <h2 class="reveal title mt-4" style="--d:.1s">Konfirmasi <em>Kehadiran</em></h2>
+                <div class="reveal orn" style="--d:.2s"></div>
+
+                <form id="rsvp-form"
+                    class="reveal glass space-y-5 rounded-3xl p-6 text-left shadow-[0_20px_40px_-24px_rgba(140,122,91,.7)]"
+                    style="--d:.15s" novalidate>
+                    <div>
+                        <label for="f-name"
+                            class="mb-2 block text-[.68rem] font-medium uppercase tracking-[.2em] text-ink/70">Nama</label>
+                        <input id="f-name" class="field" type="text" maxlength="60" placeholder="Nama Anda"
+                            autocomplete="name" />
+                    </div>
+
+                    <fieldset>
+                        <legend class="mb-2 block text-[.68rem] font-medium uppercase tracking-[.2em] text-ink/70">
+                            Kehadiran</legend>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attend" value="Hadir" class="peer sr-only" />
+                                <div
+                                    class="rounded-2xl border border-champagne/30 bg-white/80 py-3 text-center text-[.8rem] transition peer-checked:border-forest peer-checked:bg-forest peer-checked:text-alabaster peer-focus-visible:ring-2 peer-focus-visible:ring-champagne">
+                                    Hadir</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attend" value="Tidak Hadir" class="peer sr-only" />
+                                <div
+                                    class="rounded-2xl border border-champagne/30 bg-white/80 py-3 text-center text-[.8rem] transition peer-checked:border-champagne peer-checked:bg-champagne peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-champagne">
+                                    Tidak Hadir</div>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div>
+                        <label for="f-msg"
+                            class="mb-2 block text-[.68rem] font-medium uppercase tracking-[.2em] text-ink/70">Ucapan
+                            &amp; Doa</label>
+                        <textarea id="f-msg" class="field resize-none" rows="4" maxlength="400"
+                            placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."></textarea>
+                    </div>
+
+                    <p id="form-error" class="hidden text-[.75rem] text-red-700"></p>
+
+                    <button type="submit" class="btn btn-gold w-full">Kirim Ucapan</button>
+                </form>
+
+                <div class="mt-12 text-left">
+                    <div class="mb-4 flex items-center justify-between px-1">
+                        <h3 class="names text-[1.7rem]">Ucapan &amp; Doa</h3>
+                        <span id="wish-count"
+                            class="rounded-full border border-champagne/30 bg-white/70 px-3 py-1 text-[.68rem] text-ink/60">0
+                            ucapan</span>
+                    </div>
+                    <div id="wishes" class="max-h-[460px] space-y-3.5 overflow-y-auto pr-1"></div>
+                </div>
+            </section>
+
+            <!-- ================= FOOTER ================= -->
+            <footer class="bg-forest px-6 pb-36 pt-16 text-center text-alabaster">
+                <p class="font-serif text-[1.15rem] italic text-champagne-light" style="letter-spacing:0">Terima kasih
+                    atas doa dan kehadiran Anda</p>
+                <div class="orn orn-light"></div>
+                <h3 class="names text-[2.4rem]">Razwil <span class="text-champagne-light">&amp;</span> Adinda</h3>
+                <p class="eyebrow eyebrow-light mt-5">2 Agustus 2030</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ================= NAVBAR BAWAH ================= -->
+    <nav id="bottom-nav" aria-label="Navigasi undangan">
+        <button type="button" class="nav-btn is-active" data-target="home" aria-current="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5L12 4l9 7.5M5.5 10v10h13V10" />
+            </svg>
+            <span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" data-target="mempelai">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z" />
+            </svg>
+            <span>Mempelai</span>
+        </button>
+        <button type="button" class="nav-btn" data-target="acara">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path stroke-linecap="round" d="M16 3v4M8 3v4M3 11h18" />
+            </svg>
+            <span>Acara</span>
+        </button>
+        <button type="button" class="nav-btn" data-target="galeri">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>Galeri</span>
+        </button>
+        <button type="button" class="nav-btn" data-target="rsvp">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg>
+            <span>Ucapan</span>
+        </button>
+    </nav>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+        <button type="button" id="lb-close" class="lb-btn" style="top:14px; right:14px" aria-label="Tutup">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+        </button>
+        <button type="button" id="lb-prev" class="lb-btn" style="left:12px; top:50%; margin-top:-22px"
+            aria-label="Foto sebelumnya">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7" />
+            </svg>
+        </button>
+        <button type="button" id="lb-next" class="lb-btn" style="right:12px; top:50%; margin-top:-22px"
+            aria-label="Foto berikutnya">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+        <img id="lb-img" alt="" />
+        <p id="lb-count"
+            class="absolute bottom-4 left-0 right-0 text-center text-[.7rem] tracking-[.25em] text-white/60"></p>
+    </div>
+
+    <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+    <script src="script.js"></script>
+</body>
+
+</html>
